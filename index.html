@@ -1,205 +1,270 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDIT: page title and description (shown in browser tabs and search results) -->
+  <title>Ratish · Software Developer</title>
+  <meta name="description" content="Portfolio of Ratish, software developer.">
+  <meta property="og:title" content="Ratish · Software Developer">
+  <meta property="og:description" content="Portfolio of Ratish, software developer.">
+  <meta name="theme-color" content="#07090f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2307090f'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='34' font-weight='700' fill='%2338e8c6'>R_</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
 
-        <link rel="stylesheet" href="assets/css/styles.css">
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__logo">ratish<span class="accent">_</span></a>
+    <nav>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
 
-        <!-- =====BOX ICONS===== -->
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+  <main>
+    <!-- ================= HERO ================= -->
+    <!-- EDIT: the rotating words after "I build" and the terminal lines live at the top of assets/js/main.js -->
+    <section class="hero" id="home">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="hero__inner container">
+        <div class="hero__text">
+          <p class="eyebrow reveal"><span class="dot"></span> Software Developer</p>
+          <h1 class="hero__title reveal">
+            Hi, I'm <span class="gradient-text">Ratish</span>.<br>
+            I build <span class="typed" id="typed" aria-live="polite">things</span><span class="caret" aria-hidden="true"></span>
+          </h1>
+          <!-- EDIT: one or two sentences about you -->
+          <p class="hero__sub reveal">
+            [Short intro: who you are, what you work on, and what you care about. Keep it to two sentences.]
+          </p>
+          <div class="hero__actions reveal">
+            <a href="#projects" class="btn btn--primary">See my work <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/ratish032" class="btn btn--ghost" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+              GitHub
+            </a>
+            <!-- EDIT: point this at your résumé PDF (e.g. assets/resume.pdf), or delete the button -->
+            <a href="#" class="btn btn--ghost">Résumé</a>
+          </div>
+        </div>
 
-        <title>Portfolio website complete</title>
-    </head>
-    <body>
-        <!--===== HEADER =====-->
-        <header class="l-header">
-            <nav class="nav bd-grid">
-                <div>
-                    <a href="#" class="nav__logo">Marlon</a>
-                </div>
+        <div class="terminal reveal" aria-hidden="true">
+          <div class="terminal__bar">
+            <span></span><span></span><span></span>
+            <p>~/ratish</p>
+          </div>
+          <pre class="terminal__body" id="term"></pre>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
 
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list">
-                        <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
-                        <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                        <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
-                        <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
-                        <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
-                    </ul>
-                </div>
+    <!-- ================= MARQUEE ================= -->
+    <!-- EDIT: scrolling strip of technologies. Keep the list twice so the loop is seamless. -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Rust</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>PyTorch</span><span>Docker</span><span>Linux</span>
+        <span>Rust</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>PyTorch</span><span>Docker</span><span>Linux</span>
+      </div>
+    </div>
 
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class='bx bx-menu'></i>
-                </div>
-            </nav>
-        </header>
+    <!-- ================= ABOUT ================= -->
+    <section class="section container" id="about">
+      <h2 class="section__title reveal"><span class="num">01.</span> About me</h2>
+      <div class="about">
+        <!-- EDIT: two or three short paragraphs -->
+        <div class="about__text reveal">
+          <p>[Paragraph 1: your background and what got you into software.]</p>
+          <p>[Paragraph 2: what you work on now, and the kind of problems you enjoy.]</p>
+          <p>[Paragraph 3: what you're looking for, or what you're learning next.]</p>
+        </div>
+        <!-- EDIT: four quick facts. data-count makes the number count up; leave it off for text like "∞". -->
+        <div class="about__stats">
+          <div class="stat reveal"><span class="stat__num" data-count="0">0</span><span class="stat__label">[years of experience]</span></div>
+          <div class="stat reveal"><span class="stat__num" data-count="0">0</span><span class="stat__label">[projects shipped]</span></div>
+          <div class="stat reveal"><span class="stat__num" data-count="0">0</span><span class="stat__label">[some number you're proud of]</span></div>
+          <div class="stat reveal"><span class="stat__num">∞</span><span class="stat__label">curiosity</span></div>
+        </div>
+      </div>
+    </section>
 
-        <main class="l-main">
-            <!--===== HOME =====-->
-            <section class="home bd-grid" id="home">
-                <div class="home__data">
-                    <h1 class="home__title">Hi,<br>I'am <span class="home__title-color">Marlon</span><br> Web Designer</h1>
+    <!-- ================= SKILLS ================= -->
+    <!-- EDIT: icons come from skillicons.dev. Change the name after ?i= (list: https://skillicons.dev) -->
+    <section class="section container" id="skills">
+      <h2 class="section__title reveal"><span class="num">02.</span> Tech stack</h2>
+      <div class="skills">
+        <article class="skill-card reveal tilt">
+          <h3>Languages</h3>
+          <p>[One-line caption]</p>
+          <ul class="icons">
+            <li><img src="https://skillicons.dev/icons?i=rust" alt="" width="48" height="48"><span>Rust</span></li>
+            <li><img src="https://skillicons.dev/icons?i=python" alt="" width="48" height="48"><span>Python</span></li>
+            <li><img src="https://skillicons.dev/icons?i=ts" alt="" width="48" height="48"><span>TypeScript</span></li>
+            <li><img src="https://skillicons.dev/icons?i=js" alt="" width="48" height="48"><span>JavaScript</span></li>
+            <li><img src="https://skillicons.dev/icons?i=html" alt="" width="48" height="48"><span>HTML</span></li>
+            <li><img src="https://skillicons.dev/icons?i=css" alt="" width="48" height="48"><span>CSS</span></li>
+          </ul>
+        </article>
+        <article class="skill-card reveal tilt">
+          <h3>AI / ML</h3>
+          <p>[One-line caption]</p>
+          <ul class="icons">
+            <li><img src="https://skillicons.dev/icons?i=pytorch" alt="" width="48" height="48"><span>PyTorch</span></li>
+            <li><img src="https://skillicons.dev/icons?i=tensorflow" alt="" width="48" height="48"><span>TensorFlow</span></li>
+            <li><img src="https://skillicons.dev/icons?i=sklearn" alt="" width="48" height="48"><span>scikit-learn</span></li>
+            <li><img src="https://skillicons.dev/icons?i=opencv" alt="" width="48" height="48"><span>OpenCV</span></li>
+          </ul>
+        </article>
+        <article class="skill-card reveal tilt">
+          <h3>Web &amp; tooling</h3>
+          <p>[One-line caption]</p>
+          <ul class="icons">
+            <li><img src="https://skillicons.dev/icons?i=react" alt="" width="48" height="48"><span>React</span></li>
+            <li><img src="https://skillicons.dev/icons?i=nodejs" alt="" width="48" height="48"><span>Node.js</span></li>
+            <li><img src="https://skillicons.dev/icons?i=docker" alt="" width="48" height="48"><span>Docker</span></li>
+            <li><img src="https://skillicons.dev/icons?i=git" alt="" width="48" height="48"><span>Git</span></li>
+            <li><img src="https://skillicons.dev/icons?i=linux" alt="" width="48" height="48"><span>Linux</span></li>
+            <li><img src="https://skillicons.dev/icons?i=vscode" alt="" width="48" height="48"><span>VS Code</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-                    <a href="#" class="button">Contact</a>
-                </div>
+    <!-- ================= PROJECTS ================= -->
+    <section class="section container" id="projects">
+      <h2 class="section__title reveal"><span class="num">03.</span> Things I've built</h2>
 
-                <div class="home__social">
-                    <a href="" class="home__social-icon"><i class='bx bxl-linkedin'></i></a>
-                    <a href="" class="home__social-icon"><i class='bx bxl-behance' ></i></a>
-                    <a href="" class="home__social-icon"><i class='bx bxl-github' ></i></a>
-                </div>
+      <!-- EDIT: featured project 1. Replace the placeholder visual with
+           <img src="assets/img/your-screenshot.png" alt="..."> -->
+      <article class="project project--feature reveal">
+        <div class="project__visual project__visual--empty" aria-hidden="true"><span>Screenshot · 16:9</span></div>
+        <div class="project__info">
+          <p class="project__kicker">Featured · [Category]</p>
+          <h3>[Project name]</h3>
+          <p>[Two or three sentences: what it is, who it's for, and what makes it interesting.]</p>
+          <ul class="ticks">
+            <li>[Key feature or result]</li>
+            <li>[Key feature or result]</li>
+            <li>[Key feature or result]</li>
+          </ul>
+          <ul class="tags"><li>[Tech]</li><li>[Tech]</li><li>[Tech]</li></ul>
+          <div class="project__links">
+            <a href="#" class="link-arrow">View source</a>
+          </div>
+        </div>
+      </article>
 
-                <div class="home__img">
-                    <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                        <mask id="mask0" mask-type="alpha">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                        </mask>
-                        <g mask="url(#mask0)">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                            <image class="home__blob-img" x="50" y="60" href="assets/img/perfil.png"/>
-                        </g>
-                    </svg>
-                </div>
-            </section>
+      <!-- EDIT: featured project 2 (image on the right) -->
+      <article class="project project--feature project--flip reveal">
+        <div class="project__visual project__visual--empty" aria-hidden="true"><span>Screenshot · 16:9</span></div>
+        <div class="project__info">
+          <p class="project__kicker">Featured · [Category]</p>
+          <h3>[Project name]</h3>
+          <p>[Two or three sentences: what it is, who it's for, and what makes it interesting.]</p>
+          <ul class="ticks">
+            <li>[Key feature or result]</li>
+            <li>[Key feature or result]</li>
+            <li>[Key feature or result]</li>
+          </ul>
+          <ul class="tags"><li>[Tech]</li><li>[Tech]</li><li>[Tech]</li></ul>
+          <div class="project__links">
+            <a href="#" class="link-arrow">View source</a>
+          </div>
+        </div>
+      </article>
 
-            <!--===== ABOUT =====-->
-            <section class="about section " id="about">
-                <h2 class="section-title">About</h2>
+      <!-- EDIT: smaller projects. Copy an <article class="mini"> block to add more. -->
+      <div class="project-grid">
+        <article class="mini reveal tilt">
+          <div class="mini__top">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 6h18v12H3zM7 10h1m3 0h1m3 0h1M7 14h10"/></svg>
+            <a href="#" class="icon-link" aria-label="Project link">↗</a>
+          </div>
+          <h3>[Project name]</h3>
+          <p>[One or two sentences about the project.]</p>
+          <ul class="tags"><li>[Tech]</li><li>[Tech]</li></ul>
+        </article>
+        <article class="mini reveal tilt">
+          <div class="mini__top">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3 3 8v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></svg>
+            <a href="#" class="icon-link" aria-label="Project link">↗</a>
+          </div>
+          <h3>[Project name]</h3>
+          <p>[One or two sentences about the project.]</p>
+          <ul class="tags"><li>[Tech]</li><li>[Tech]</li></ul>
+        </article>
+        <article class="mini reveal tilt">
+          <div class="mini__top">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"/></svg>
+            <a href="#" class="icon-link" aria-label="Project link">↗</a>
+          </div>
+          <h3>[Project name]</h3>
+          <p>[One or two sentences about the project.]</p>
+          <ul class="tags"><li>[Tech]</li><li>[Tech]</li></ul>
+        </article>
+      </div>
+    </section>
 
-                <div class="about__container bd-grid">
-                    <div class="about__img">
-                        <img src="assets/img/about.jpg" alt="">
-                    </div>
-                    
-                    <div>
-                        <h2 class="about__subtitle">I'am Marlon</h2>
-                        <p class="about__text">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptate cum expedita quo culpa tempora, assumenda, quis fugiat ut voluptates soluta, aut earum nemo recusandae cumque perferendis! Recusandae alias accusamus atque.</p>           
-                    </div>                                   
-                </div>
-            </section>
+    <!-- ================= EXPERIENCE ================= -->
+    <!-- EDIT: newest first. class="active" = current role (pulsing dot), class="done" = past role. -->
+    <section class="section container" id="experience">
+      <h2 class="section__title reveal"><span class="num">04.</span> Experience</h2>
+      <ol class="timeline">
+        <li class="active reveal">
+          <h3>[Job title] · [Company]</h3>
+          <p class="timeline__date">[Month Year] – Present</p>
+          <p>[What you do there and one result you're proud of.]</p>
+        </li>
+        <li class="done reveal">
+          <h3>[Job title] · [Company]</h3>
+          <p class="timeline__date">[Month Year] – [Month Year]</p>
+          <p>[What you did there and one result you're proud of.]</p>
+        </li>
+        <li class="done reveal">
+          <h3>[Degree] · [School]</h3>
+          <p class="timeline__date">[Year] – [Year]</p>
+          <p>[Focus, honours, or a notable project.]</p>
+        </li>
+      </ol>
+    </section>
 
-            <!--===== SKILLS =====-->
-            <section class="skills section" id="skills">
-                <h2 class="section-title">Skills</h2>
+    <!-- ================= CONTACT ================= -->
+    <section class="section container contact" id="contact">
+      <div class="contact__card reveal">
+        <p class="num">05. What's next?</p>
+        <h2>Let's build something <span class="gradient-text">great</span>.</h2>
+        <!-- EDIT: invitation text and the button link (mailto:you@example.com, LinkedIn, etc.) -->
+        <p>[One line inviting people to get in touch.]</p>
+        <a href="https://github.com/ratish032" target="_blank" rel="noopener" class="btn btn--primary btn--lg">Get in touch <span aria-hidden="true">→</span></a>
+        <!-- EDIT: social links. Add or remove <a> tags. -->
+        <div class="socials">
+          <a href="https://github.com/ratish032" target="_blank" rel="noopener">GitHub</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Email</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-                <div class="skills__container bd-grid">          
-                    <div>
-                        <h2 class="skills__subtitle">Profesional Skills</h2>
-                        <p class="skills__text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Velit optio id vero amet, alias architecto consectetur error eum eaque sit.</p>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-html5 skills__icon'></i>
-                                <span class="skills__name">HTML5</span>
-                            </div>
-                            <div class="skills__bar skills__html">
+  <footer class="footer container">
+    <p>Designed &amp; built by Ratish · <span id="year"></span></p>
+    <a href="#home" class="footer__top">Back to top ↑</a>
+  </footer>
 
-                            </div>
-                            <div>
-                                <span class="skills__percentage">95%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-css3 skills__icon'></i>
-                                <span class="skills__name">CSS3</span>
-                            </div>
-                            <div class="skills__bar skills__css">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">85%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-javascript skills__icon' ></i>
-                                <span class="skills__name">JAVASCRIPT</span>
-                            </div>
-                            <div class="skills__bar skills__js">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">65%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxs-paint skills__icon'></i>
-                                <span class="skills__name">UX/UI</span>
-                            </div>
-                            <div class="skills__bar skills__ux">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">85%</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div>              
-                        <img src="assets/img/work3.jpg" alt="" class="skills__img">
-                    </div>
-                </div>
-            </section>
-
-            <!--===== WORK =====-->
-            <section class="work section" id="work">
-                <h2 class="section-title">Work</h2>
-
-                <div class="work__container bd-grid">
-                    <a href="" class="work__img">
-                        <img src="assets/img/work1.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work2.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work3.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work4.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work5.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work6.jpg" alt="">
-                    </a>
-                </div>
-            </section>
-
-            <!--===== CONTACT =====-->
-            <section class="contact section" id="contact">
-                <h2 class="section-title">Contact</h2>
-
-                <div class="contact__container bd-grid">
-                    <form action="" class="contact__form">
-                        <input type="text" placeholder="Name" class="contact__input">
-                        <input type="mail" placeholder="Email" class="contact__input">
-                        <textarea name="" id="" cols="0" rows="10" class="contact__input"></textarea>
-                        <input type="button" value="Enviar" class="contact__button button">
-                    </form>
-                </div>
-            </section>
-        </main>
-
-        <!--===== FOOTER =====-->
-        <footer class="footer">
-            <p class="footer__title">Marlon</p>
-            <div class="footer__social">
-                <a href="#" class="footer__icon"><i class='bx bxl-facebook' ></i></a>
-                <a href="#" class="footer__icon"><i class='bx bxl-instagram' ></i></a>
-                <a href="#" class="footer__icon"><i class='bx bxl-twitter' ></i></a>
-            </div>
-            <p class="footer__copy">&#169; Bedimcode. All rigths reserved</p>
-        </footer>
-
-
-        <!--===== SCROLL REVEAL =====-->
-        <script src="https://unpkg.com/scrollreveal"></script>
-
-        <!--===== MAIN JS =====-->
-        <script src="assets/js/main.js"></script>
-    </body>
+  <script src="assets/js/main.js"></script>
+</body>
 </html>
